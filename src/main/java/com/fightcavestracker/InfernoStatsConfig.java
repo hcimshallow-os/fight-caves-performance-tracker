@@ -27,18 +27,19 @@ public interface InfernoStatsConfig extends Config {
 			section = overlays
 	)
 	default boolean splitsOverlay() {
-		return true;
+		return false;
 	}
 
 	@ConfigItem(
 			position = 1,
 			keyName = "showInfernoTimer",
+			hidden = true,
 			name = "Inferno Timer",
 			description = "Display elapsed time in the Inferno",
 			section = overlays
 	)
 	default boolean showInfernoTimer() {
-		return true;
+		return false;
 	}
 
 	@ConfigItem(
@@ -135,7 +136,7 @@ public interface InfernoStatsConfig extends Config {
 			section = waveAndSplitTimes
 	)
 	default boolean saveWaveTimes() {
-		return false;
+		return true;
 	}
 
 	@ConfigItem(
@@ -168,7 +169,7 @@ public interface InfernoStatsConfig extends Config {
 
 	@ConfigSection(
 			name = "Target Split Times",
-			description = "Split times that you wish to achieve",
+			description = "Fight Caves speedrun target splits",
 			position = 2,
 			closedByDefault = true
 	)
@@ -178,154 +179,77 @@ public interface InfernoStatsConfig extends Config {
 			position = 0,
 			keyName = "targetSplitTimes",
 			name = "Target Split Times",
-			description = "Enable Target Split Times",
+			description = "Enable target split comparisons",
 			section = targetSplitTimes
 	)
 	default boolean showTargetSplitTimes() {
-		return false;
+		return true;
 	}
 
 	@ConfigItem(
 			position = 1,
-			keyName = "targetWave9Split",
-			name = "Wave 9",
-			description = "Split Target",
+			keyName = "targetWave7Split",
+			name = "Wave 7",
+			description = "Target time to reach Wave 7",
 			section = targetSplitTimes
 	)
-	default String targetWave9Split() {
-		return "2:55";
+	default String targetWave7Split() {
+		return "1:00";
 	}
 
 	@ConfigItem(
 			position = 2,
-			keyName = "targetWave18Split",
-			name = "Wave 18",
-			description = "Split Target",
+			keyName = "targetWave15Split",
+			name = "Wave 15",
+			description = "Target time to reach Wave 15",
 			section = targetSplitTimes
 	)
-	default String targetWave18Split() {
-		return "7:15";
+	default String targetWave15Split() {
+		return "2:30";
 	}
 
 	@ConfigItem(
 			position = 3,
-			keyName = "targetWave25Split",
-			name = "Wave 25",
-			description = "Split Target",
+			keyName = "targetWave31Split",
+			name = "Wave 31",
+			description = "Target time to reach Wave 31",
 			section = targetSplitTimes
 	)
-	default String targetWave25Split() {
-		return "11:05";
+	default String targetWave31Split() {
+		return "6:40";
 	}
 
 	@ConfigItem(
 			position = 4,
-			keyName = "targetWave35Split",
-			name = "Wave 35",
-			description = "Split Target",
+			keyName = "targetWave46Split",
+			name = "Wave 46",
+			description = "Target time to reach Wave 46",
 			section = targetSplitTimes
 	)
-	default String targetWave35Split() {
-		return "17:58";
+	default String targetWave46Split() {
+		return "11:35";
 	}
 
 	@ConfigItem(
 			position = 5,
-			keyName = "targetWave42Split",
-			name = "Wave 42",
-			description = "Split Target",
+			keyName = "targetWave53Split",
+			name = "Wave 53",
+			description = "Target time to reach Wave 53",
 			section = targetSplitTimes
 	)
-	default String targetWave42Split() {
-		return "23:13";
+	default String targetWave53Split() {
+		return "14:20";
 	}
 
 	@ConfigItem(
 			position = 6,
-			keyName = "targetWave50Split",
-			name = "Wave 50",
-			description = "Split Target",
+			keyName = "targetWave61Split",
+			name = "Wave 61",
+			description = "Target time to reach Wave 61",
 			section = targetSplitTimes
 	)
-	default String targetWave50Split() {
-		return "30:50";
-	}
-
-	@ConfigItem(
-			position = 7,
-			keyName = "targetWave57Split",
-			name = "Wave 57",
-			description = "Split Target",
-			section = targetSplitTimes
-	)
-	default String targetWave57Split() {
-		return "38:06";
-	}
-
-	@ConfigItem(
-			position = 8,
-			keyName = "targetWave60Split",
-			name = "Wave 60",
-			description = "Split Target",
-			section = targetSplitTimes
-	)
-	default String targetWave60Split() {
-		return "41:29";
-	}
-
-	@ConfigItem(
-			position = 9,
-			keyName = "targetWave63Split",
-			name = "Wave 63",
-			description = "Split Target",
-			section = targetSplitTimes
-	)
-	default String targetWave63Split() {
-		return "44:59";
-	}
-
-	@ConfigItem(
-			position = 10,
-			keyName = "targetWave66Split",
-			name = "Wave 66",
-			description = "Split Target",
-			section = targetSplitTimes
-	)
-	default String targetWave66Split() {
-		return "48:41";
-	}
-
-	@ConfigItem(
-			position = 11,
-			keyName = "targetWave67Split",
-			name = "Wave 67",
-			description = "Split Target",
-			section = targetSplitTimes
-	)
-	default String targetWave67Split() {
-		return "49:27";
-	}
-
-	@ConfigItem(
-			position = 12,
-			keyName = "targetWave68Split",
-			name = "Wave 68",
-			description = "Split Target",
-			section = targetSplitTimes
-	)
-	default String targetWave68Split() {
-		return "50:32";
-	}
-
-	@ConfigItem(
-			position = 13,
-			keyName = "targetWave69Split",
-			name = "Wave 69",
-			description = "Split Target",
-			section = targetSplitTimes
-	)
-	default String targetWave69Split() {
-		return "53:06";
+	default String targetWave61Split() {
+		return "18:00";
 	}
 
 	@ConfigSection(
@@ -369,6 +293,7 @@ public interface InfernoStatsConfig extends Config {
 	@ConfigItem(
 			position = 5,
 			keyName = "url",
+			hidden = true,
 			name = "Wave Tool",
 			description = "Tool to use when opening wave spawns"
 	)
@@ -379,8 +304,8 @@ public interface InfernoStatsConfig extends Config {
 	@ConfigItem(
 			position = 6,
 			keyName = "hide",
-			name = "Hide when outside of the Inferno",
-			description = "Don't show the button in the sidebar when you're not in the Inferno"
+			name = "Hide when outside Fight Caves",
+			description = "Hide the sidebar button when outside Fight Caves"
 	)
 	default boolean hide() {
 		return false;

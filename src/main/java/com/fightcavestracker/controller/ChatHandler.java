@@ -166,24 +166,6 @@ public class ChatHandler {
                 .runeLiteFormattedMessage(splitMessage)
                 .build());
       }
-
-      if (config.predictedCompletionTime() && wave.isSplit()) {
-        if (wave.getLocation() == Location.FIGHT_CAVES)
-          return;
-
-        wave.setPace(WaveSplit.PredictedTime(wave));
-
-        final String predictedMessage = new ChatMessageBuilder()
-            .append(ChatColorType.HIGHLIGHT)
-            .append("Predicted Time: " + TimeFormatting.formatDuration(wave.getPace()))
-            .build();
-
-        chatMessageManager.queue(
-            QueuedMessage.builder()
-                .type(ChatMessageType.CONSOLE)
-                .runeLiteFormattedMessage(predictedMessage)
-                .build());
-      }
     }
   }
 
