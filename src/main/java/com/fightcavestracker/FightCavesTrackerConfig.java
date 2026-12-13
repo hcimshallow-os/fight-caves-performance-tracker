@@ -7,8 +7,8 @@ import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.ConfigSection;
 
-@ConfigGroup(InfernoStatsConfig.GROUP)
-public interface InfernoStatsConfig extends Config {
+@ConfigGroup(FightCavesTrackerConfig.GROUP)
+public interface FightCavesTrackerConfig extends Config {
 	String GROUP = "FightCavesPerformanceTracker";
 
 	@ConfigSection(

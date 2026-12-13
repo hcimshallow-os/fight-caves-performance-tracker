@@ -1,8 +1,8 @@
 package com.fightcavestracker.controller;
 
+import com.fightcavestracker.FightCavesTrackerPlugin;
 import com.google.common.collect.Sets;
-import com.fightcavestracker.InfernoStatsConfig;
-import com.fightcavestracker.InfernoStatsPlugin;
+import com.fightcavestracker.FightCavesTrackerConfig;
 import com.fightcavestracker.events.WaveStartedEvent;
 import com.fightcavestracker.model.Wave;
 import com.fightcavestracker.model.WaveState;
@@ -42,11 +42,11 @@ public class TickLossHandler {
     @Inject
     private ItemManager itemManager;
 
-    private final InfernoStatsPlugin plugin;
-    private final InfernoStatsConfig config;
+    private final FightCavesTrackerPlugin plugin;
+    private final FightCavesTrackerConfig config;
 
     @Inject
-    protected TickLossHandler(InfernoStatsPlugin plugin, InfernoStatsConfig config) {
+    protected TickLossHandler(FightCavesTrackerPlugin plugin, FightCavesTrackerConfig config) {
         this.plugin = plugin;
         this.config = config;
 

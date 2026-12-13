@@ -14,14 +14,14 @@ import javax.inject.Inject;
 import java.awt.*;
 import java.util.*;
 
-public class InfernoStatsOverlay extends OverlayPanel {
+public class FightCavesTrackerOverlay extends OverlayPanel {
   private Wave prevSplitWave;
 
-  private final InfernoStatsPlugin plugin;
-  private final InfernoStatsConfig config;
+  private final FightCavesTrackerPlugin plugin;
+  private final FightCavesTrackerConfig config;
 
   @Inject
-  private InfernoStatsOverlay(InfernoStatsPlugin plugin, InfernoStatsConfig config) {
+  private FightCavesTrackerOverlay(FightCavesTrackerPlugin plugin, FightCavesTrackerConfig config) {
     super(plugin);
 
     this.plugin = plugin;

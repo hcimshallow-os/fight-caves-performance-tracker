@@ -1,6 +1,6 @@
 package com.fightcavestracker.model;
 
-import com.fightcavestracker.InfernoStatsConfig;
+import com.fightcavestracker.FightCavesTrackerConfig;
 
 import java.util.Map;
 import java.util.Locale;
@@ -10,7 +10,7 @@ public final class WaveSplit {
 	private static volatile Map<Integer, String> targetSplits =
 			Map.of();
 
-	public static void UpdateTargetSplits(InfernoStatsConfig config) {
+	public static void UpdateTargetSplits(FightCavesTrackerConfig config) {
 		targetSplits = Map.of(
 				7, config.targetWave7Split(),
 				15, config.targetWave15Split(),

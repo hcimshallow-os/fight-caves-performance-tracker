@@ -12,7 +12,7 @@ import javax.swing.*;
 import java.awt.*;
 
 @Getter(AccessLevel.PACKAGE)
-public class InfernoStatsPanel extends PluginPanel {
+public class FightCavesTrackerPanel extends PluginPanel {
 	private WaveStatsPanel waveStatsPanel;
 	private final JLabel runSummary = new JLabel();
 
@@ -21,11 +21,11 @@ public class InfernoStatsPanel extends PluginPanel {
 	private final WaveListPanel waveListPanel = new WaveListPanel();
 	private final WaveListContainer waveListContainer = new WaveListContainer(waveListPanel);
 
-	private final InfernoStatsPlugin plugin;
-	private final InfernoStatsConfig config;
+	private final FightCavesTrackerPlugin plugin;
+	private final FightCavesTrackerConfig config;
 
 	@Inject
-	private InfernoStatsPanel(InfernoStatsPlugin plugin, InfernoStatsConfig config) {
+	private FightCavesTrackerPanel(FightCavesTrackerPlugin plugin, FightCavesTrackerConfig config) {
 		this.plugin = plugin;
 		this.config = config;
 

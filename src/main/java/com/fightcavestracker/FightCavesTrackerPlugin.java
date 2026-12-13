@@ -41,12 +41,12 @@ import static net.runelite.api.gameval.ItemID.TZHAAR_CAPE_FIRE;
         tags = {"combat", "fight caves", "speedrun", "idle ticks"}
 )
 @Slf4j
-public class InfernoStatsPlugin extends Plugin {
+public class FightCavesTrackerPlugin extends Plugin {
   private static final int INFERNO_REGION_ID = 9043;
   private static final int FIGHT_CAVES_REGION_ID = 9551;
 
   @Getter(AccessLevel.PACKAGE)
-  private InfernoStatsPanel panel;
+  private FightCavesTrackerPanel panel;
 
   @Getter(AccessLevel.PACKAGE)
   private NavigationButton navButton;
@@ -82,22 +82,22 @@ public class InfernoStatsPlugin extends Plugin {
   private OverlayManager overlayManager;
 
   @Inject
-  private InfernoStatsOverlay overlay;
+  private FightCavesTrackerOverlay overlay;
 
   @Inject
-  private InfernoStatsConfig config;
+  private FightCavesTrackerConfig config;
 
   @Provides
-  InfernoStatsConfig getConfig(ConfigManager configManager) {
-    return configManager.getConfig(InfernoStatsConfig.class);
+  FightCavesTrackerConfig getConfig(ConfigManager configManager) {
+    return configManager.getConfig(FightCavesTrackerConfig.class);
   }
 
   @Override
   protected void startUp() {
-    panel = injector.getInstance(InfernoStatsPanel.class);
+    panel = injector.getInstance(FightCavesTrackerPanel.class);
     navButton = NavigationButton.builder()
             .tooltip("Fight Caves Performance Tracker")
-        .icon(ImageUtil.loadImageResource(getClass(), "/blob-square.png"))
+        .icon(ImageUtil.loadImageResource(getClass(), "/fight-caves-tzkih.png"))
         .priority(6)
         .panel(panel)
         .build();
@@ -234,13 +234,13 @@ public class InfernoStatsPlugin extends Plugin {
     removeTimer();
 
     if (config.showFightCavesTimer() && isInFightCaves())
-      infoBoxManager.addInfoBox(new InfernoStatsTimer(itemManager.getImage(TZHAAR_CAPE_FIRE), this));
+      infoBoxManager.addInfoBox(new FightCavesTrackerTimer(itemManager.getImage(TZHAAR_CAPE_FIRE), this));
     else if (config.showInfernoTimer() && isInInferno())
-      infoBoxManager.addInfoBox(new InfernoStatsTimer(itemManager.getImage(INFERNAL_CAPE), this));
+      infoBoxManager.addInfoBox(new FightCavesTrackerTimer(itemManager.getImage(INFERNAL_CAPE), this));
   }
 
   private void removeTimer() {
-    infoBoxManager.removeIf(InfernoStatsTimer.class::isInstance);
+    infoBoxManager.removeIf(FightCavesTrackerTimer.class::isInstance);
   }
 
   public Wave getCurrentWave() {

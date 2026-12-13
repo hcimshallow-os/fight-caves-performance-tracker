@@ -26,8 +26,8 @@ dependencies {
     testImplementation group: 'net.runelite', name:'jshell', version: runeLiteVersion
 }
 
-group = 'com.infernostats'
-version = '2.1.9'
+group = 'com.fightcavestracker'
+version = '1.0.0'
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'

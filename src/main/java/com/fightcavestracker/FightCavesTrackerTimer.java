@@ -6,10 +6,10 @@ import net.runelite.client.ui.overlay.infobox.InfoBox;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-public class InfernoStatsTimer extends InfoBox {
-  private final InfernoStatsPlugin plugin;
+public class FightCavesTrackerTimer extends InfoBox {
+  private final FightCavesTrackerPlugin plugin;
 
-  public InfernoStatsTimer(BufferedImage image, InfernoStatsPlugin plugin) {
+  public FightCavesTrackerTimer(BufferedImage image, FightCavesTrackerPlugin plugin) {
     super(image, plugin);
 
     this.plugin = plugin;

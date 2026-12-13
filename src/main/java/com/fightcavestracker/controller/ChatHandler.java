@@ -1,7 +1,7 @@
 package com.fightcavestracker.controller;
 
-import com.fightcavestracker.InfernoStatsConfig;
-import com.fightcavestracker.InfernoStatsPlugin;
+import com.fightcavestracker.FightCavesTrackerPlugin;
+import com.fightcavestracker.FightCavesTrackerConfig;
 import com.fightcavestracker.events.*;
 import com.fightcavestracker.model.Location;
 import com.fightcavestracker.model.Wave;
@@ -35,8 +35,8 @@ public class ChatHandler {
   @Inject
   private ChatMessageManager chatMessageManager;
 
-  private final InfernoStatsPlugin plugin;
-  private final InfernoStatsConfig config;
+  private final FightCavesTrackerPlugin plugin;
+  private final FightCavesTrackerConfig config;
 
   private static final Pattern TZHAAR_WAVE_MESSAGE = Pattern.compile("Wave: (\\d+)");
   private static final String TZHAAR_WAVE_COMPLETED_MESSAGE = "Wave completed!";
@@ -47,7 +47,7 @@ public class ChatHandler {
       Pattern.compile("The (?:Inferno|Fight Cave) has been paused. You may now log out.");
 
   @Inject
-  protected ChatHandler(InfernoStatsPlugin plugin, InfernoStatsConfig config) {
+  protected ChatHandler(FightCavesTrackerPlugin plugin, FightCavesTrackerConfig config) {
     this.plugin = plugin;
     this.config = config;
   }

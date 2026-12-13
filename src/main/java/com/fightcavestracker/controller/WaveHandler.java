@@ -1,7 +1,7 @@
 package com.fightcavestracker.controller;
 
-import com.fightcavestracker.InfernoStatsConfig;
-import com.fightcavestracker.InfernoStatsPlugin;
+import com.fightcavestracker.FightCavesTrackerConfig;
+import com.fightcavestracker.FightCavesTrackerPlugin;
 import com.fightcavestracker.events.WaveFinishedEvent;
 import com.fightcavestracker.events.WaveStartedEvent;
 import com.fightcavestracker.model.Location;
@@ -52,11 +52,11 @@ public class WaveHandler {
   @Inject
   private EventBus eventBus;
 
-  private final InfernoStatsPlugin plugin;
-  private final InfernoStatsConfig config;
+  private final FightCavesTrackerPlugin plugin;
+  private final FightCavesTrackerConfig config;
 
   @Inject
-  protected WaveHandler(InfernoStatsPlugin plugin, InfernoStatsConfig config) {
+  protected WaveHandler(FightCavesTrackerPlugin plugin, FightCavesTrackerConfig config) {
     this.plugin = plugin;
     this.config = config;
     this.wave = null;

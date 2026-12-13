@@ -1,7 +1,7 @@
 package com.fightcavestracker.controller;
 
-import com.fightcavestracker.InfernoStatsConfig;
-import com.fightcavestracker.InfernoStatsPlugin;
+import com.fightcavestracker.FightCavesTrackerConfig;
+import com.fightcavestracker.FightCavesTrackerPlugin;
 import com.fightcavestracker.events.TimerPausedEvent;
 import com.fightcavestracker.events.TimerStartedEvent;
 import com.fightcavestracker.events.TimerStoppedEvent;
@@ -25,11 +25,11 @@ public class TimerHandler {
 	private long duration;
 	private TimerState state;
 
-	private final InfernoStatsPlugin plugin;
-	private final InfernoStatsConfig config;
+	private final FightCavesTrackerPlugin plugin;
+	private final FightCavesTrackerConfig config;
 
 	@Inject
-	protected TimerHandler(InfernoStatsPlugin plugin, InfernoStatsConfig config) {
+	protected TimerHandler(FightCavesTrackerPlugin plugin, FightCavesTrackerConfig config) {
 		this.plugin = plugin;
 		this.config = config;
 		this.duration = 0;

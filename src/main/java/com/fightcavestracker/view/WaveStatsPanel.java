@@ -1,6 +1,6 @@
 package com.fightcavestracker.view;
 
-import com.fightcavestracker.InfernoStatsConfig;
+import com.fightcavestracker.FightCavesTrackerConfig;
 import com.fightcavestracker.model.InfernoNpc;
 import com.fightcavestracker.model.WaveNpc;
 import com.fightcavestracker.model.Wave;
@@ -9,7 +9,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.ui.ColorScheme;
-import net.runelite.client.util.LinkBrowser;
 
 import javax.swing.*;
 import javax.swing.border.Border;
@@ -37,7 +36,7 @@ public class WaveStatsPanel extends JPanel {
     private WaveImage imageLabel;
     private JPanel textPanel;
 
-    private InfernoStatsConfig config;
+    private FightCavesTrackerConfig config;
 
     private static final Border normalBorder = BorderFactory.createCompoundBorder(
             BorderFactory.createMatteBorder(0, 0, 4, 0, ColorScheme.DARK_GRAY_COLOR),
@@ -49,7 +48,7 @@ public class WaveStatsPanel extends JPanel {
                     BorderFactory.createLineBorder(ColorScheme.DARKER_GRAY_HOVER_COLOR),
                     new EmptyBorder(3, 5, 3, 5)));
 
-    public WaveStatsPanel(InfernoStatsConfig config, Wave wave) {
+    public WaveStatsPanel(FightCavesTrackerConfig config, Wave wave) {
         this.config = config;
 
         this.wave = wave;
