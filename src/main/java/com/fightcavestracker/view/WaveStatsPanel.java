@@ -33,7 +33,6 @@ public class WaveStatsPanel extends JPanel {
     private JLabel damageDealt;
     private JLabel prayerDrain;
     private JLabel idleTicks;
-    private WaveImage imageLabel;
     private JPanel textPanel;
 
     private FightCavesTrackerConfig config;
@@ -150,16 +149,8 @@ public class WaveStatsPanel extends JPanel {
         if (config.showIdleTicksInSidePanel())
             textPanel.add(idleTicksLine);
 
-        JPanel imagePanel = new JPanel();
-        imagePanel.setLayout(new BoxLayout(imagePanel, BoxLayout.Y_AXIS));
-        imagePanel.setBackground(null);
-
-        imageLabel = new WaveImage();
-        imagePanel.add(imageLabel);
-
         wavePanelTop.add(waveNumberLine);
         wavePanelBottom.add(textPanel);
-        // wavePanelBottom.add(imagePanel);
 
         wavePanel.add(wavePanelTop, BorderLayout.NORTH);
         wavePanel.add(wavePanelBottom, BorderLayout.SOUTH);
@@ -200,14 +191,6 @@ public class WaveStatsPanel extends JPanel {
         addMouseListener(waveStatsMouseListener);
     }
 
-    public void RedrawWaveSpawn() {
-        for (WaveSpawn spawn : getWaveSpawns()) {
-            imageLabel.drawSpawn(spawn.getX(), spawn.getY(), spawn.getSize(), spawn.getColor());
-        }
-
-        imageLabel.revalidate();
-        imageLabel.repaint();
-    }
 
     public String generateURL() {
         StringBuilder sb = new StringBuilder();
@@ -269,6 +252,5 @@ public class WaveStatsPanel extends JPanel {
         this.damageDealt.setText("Damage Dealt: " + this.wave.getDamageDealt());
         this.prayerDrain.setText("Prayer Drain: " + this.wave.getPrayerDrain());
         this.idleTicks.setText("Idle Ticks: " + this.wave.getIdleTicks());
-        this.RedrawWaveSpawn();
     }
 }

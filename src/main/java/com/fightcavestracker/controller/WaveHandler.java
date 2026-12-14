@@ -22,15 +22,14 @@ import net.runelite.client.eventbus.Subscribe;
 
 import javax.inject.Inject;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 import static net.runelite.api.Skill.PRAYER;
-import static net.runelite.client.RuneLite.RUNELITE_DIR;
+
+import net.runelite.client.util.Filepath;
+import java.util.concurrent.ScheduledExecutorService;
 
 @Slf4j
 public class WaveHandler {
@@ -48,6 +47,9 @@ public class WaveHandler {
 
   @Inject
   private Client client;
+
+  @Inject
+  private ScheduledExecutorService executor;
 
   @Inject
   private EventBus eventBus;
@@ -194,22 +196,19 @@ public class WaveHandler {
   }
 
   private void toFile(String username, String filename, String contents) {
-    try {
-      Path path = null;
-      switch (this.wave.getLocation()) {
-        case FIGHT_CAVES:
-          path = Files.createDirectories(Paths.get(
-              RUNELITE_DIR.getPath(), "fight-caves-tracker", username, "fight-caves"));
-          break;
-        case INFERNO:
-          path = Files.createDirectories(Paths.get(
-              RUNELITE_DIR.getPath(), "fight-caves-tracker", username, "inferno"));
-          break;
+    executor.execute(() -> {
+      try {
+        Filepath directory = plugin.getRunDataDirectory()
+                .joinSegment(username)
+                .joinSegment("fight-caves");
+
+        directory.createDirectories();
+
+        directory.joinSegment(filename).write(contents);
+      } catch (IOException | IllegalArgumentException ex) {
+        log.warn("Unable to save Fight Caves statistics", ex);
       }
-      Files.write(path.resolve(filename), contents.getBytes());
-    } catch (IOException ex) {
-      log.debug("Error writing file: {}", ex.getMessage());
-    }
+    });
   }
   public static String formatRunStatistics(java.util.List<Wave> waves) {
     if (waves == null || waves.isEmpty()) {

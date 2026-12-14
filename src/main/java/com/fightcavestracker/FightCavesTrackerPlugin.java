@@ -28,6 +28,8 @@ import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.ui.overlay.infobox.InfoBoxManager;
 import net.runelite.client.util.ImageUtil;
+import net.runelite.client.util.Filepath;
+import java.io.IOException;
 
 import javax.inject.Inject;
 import java.util.ArrayList;
@@ -37,6 +39,8 @@ import static net.runelite.api.gameval.ItemID.TZHAAR_CAPE_FIRE;
 
 @PluginDescriptor(
         name = "Fight Caves Performance Tracker",
+        internalName = "fight-caves-performance-tracker",
+        legacyDataDirectory = "fight-caves-tracker",
         description = "Track idle ticks, wave splits and speedrun performance in the Fight Caves.",
         tags = {"combat", "fight caves", "speedrun", "idle ticks"}
 )
@@ -259,6 +263,10 @@ public class FightCavesTrackerPlugin extends Plugin {
 
   public TimerHandler.TimerState getTimerState() {
     return timerHandler.getState();
+  }
+
+  public Filepath getRunDataDirectory() throws IOException {
+    return getPluginDirectory();
   }
 
   public long getRunDuration() {

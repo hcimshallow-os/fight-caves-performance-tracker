@@ -39,7 +39,7 @@ Enable Save Wave Times and select TEXT as the file type to automatically save de
 
 Run statistics are stored locally under:
 
-`.runelite/fight-caves-tracker/`
+`%USERPROFILE%\.runelite\plugin-data\fight-caves-performance-tracker`
 
 ## Known Limitations
 
