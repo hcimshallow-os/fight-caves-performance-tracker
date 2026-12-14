@@ -122,6 +122,7 @@ public class FightCavesTrackerPlugin extends Plugin {
 
   @Override
   protected void shutDown() {
+    removeTimer();
     overlayManager.remove(overlay);
     clientToolbar.removeNavigation(navButton);
 
@@ -200,6 +201,11 @@ public class FightCavesTrackerPlugin extends Plugin {
   @Subscribe
   protected void onRunCompletedEvent(RunCompletedEvent e) {
     Wave wave = getCurrentWave();
+
+    if (wave == null) {
+      return;
+    }
+
     wave.setState(e.getState());
 
     // Set the duration on successful runs to the final time.

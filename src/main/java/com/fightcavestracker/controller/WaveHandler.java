@@ -107,6 +107,9 @@ public class WaveHandler {
 
   @Subscribe(priority = 1)
   protected void onWaveFinishedEvent(WaveFinishedEvent e) {
+    if (this.wave == null) {
+      return;
+    }
     this.wave.setState(e.getState());
   }
 
