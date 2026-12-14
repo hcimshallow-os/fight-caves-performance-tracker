@@ -34,7 +34,7 @@ public class FightCavesTrackerOverlay extends OverlayPanel {
 
   @Override
   public Dimension render(Graphics2D graphics) {
-    if (!this.plugin.isInInferno() && !this.plugin.isInFightCaves())
+    if (!this.plugin.isInFightCaves())
       return null;
 
     panelComponent.getChildren().clear();
@@ -55,11 +55,6 @@ public class FightCavesTrackerOverlay extends OverlayPanel {
     if (prevSplitWave != null) {
       if (config.splitTimes()) {
         contents.put("Wave " + prevSplitWave.getId() + " Split: ", TimeFormatting.getSplitTime(prevSplitWave));
-      }
-
-      if ((prevSplitWave.getLocation() == Location.INFERNO) &&
-          (config.predictedCompletionTime() && prevSplitWave.getPace() != null)) {
-        contents.put("Predicted Time: ", TimeFormatting.formatDuration(prevSplitWave.getPace()));
       }
     }
 

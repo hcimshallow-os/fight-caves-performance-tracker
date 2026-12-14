@@ -31,18 +31,6 @@ public interface FightCavesTrackerConfig extends Config {
 	}
 
 	@ConfigItem(
-			position = 1,
-			keyName = "showInfernoTimer",
-			hidden = true,
-			name = "Inferno Timer",
-			description = "Display elapsed time in the Inferno",
-			section = overlays
-	)
-	default boolean showInfernoTimer() {
-		return false;
-	}
-
-	@ConfigItem(
 			position = 2,
 			keyName = "showFightCavesTimer",
 			name = "Fight Caves Timer",
@@ -114,17 +102,6 @@ public interface FightCavesTrackerConfig extends Config {
 			section = waveAndSplitTimes
 	)
 	default boolean splitTimes() {
-		return true;
-	}
-
-	@ConfigItem(
-			position = 2,
-			keyName = "predictedCompletionTime",
-			name = "Predicted Time",
-			description = "Show predicted completion time",
-			section = waveAndSplitTimes
-	)
-	default boolean predictedCompletionTime() {
 		return true;
 	}
 
@@ -280,25 +257,6 @@ public interface FightCavesTrackerConfig extends Config {
 	)
 	default boolean showIdleTicksInChatbox() {
 		return false;
-	}
-
-	@AllArgsConstructor
-	enum URL {
-		LINE_OF_SIGHT("https://infernostats.github.io/inferno.html?"),
-		TRAINER("https://www.infernotrainer.com/?");
-
-		public final String base;
-	}
-
-	@ConfigItem(
-			position = 5,
-			keyName = "url",
-			hidden = true,
-			name = "Wave Tool",
-			description = "Tool to use when opening wave spawns"
-	)
-	default URL url() {
-		return URL.LINE_OF_SIGHT;
 	}
 
 	@ConfigItem(

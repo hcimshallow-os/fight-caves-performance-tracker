@@ -13,7 +13,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
-import net.runelite.api.WorldView;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
 import net.runelite.client.config.ConfigManager;
@@ -30,11 +29,12 @@ import net.runelite.client.ui.overlay.infobox.InfoBoxManager;
 import net.runelite.client.util.ImageUtil;
 import net.runelite.client.util.Filepath;
 import java.io.IOException;
+import net.runelite.api.Player;
+import net.runelite.api.coords.WorldPoint;
 
 import javax.inject.Inject;
 import java.util.ArrayList;
 
-import static net.runelite.api.gameval.ItemID.INFERNAL_CAPE;
 import static net.runelite.api.gameval.ItemID.TZHAAR_CAPE_FIRE;
 
 @PluginDescriptor(
@@ -46,7 +46,6 @@ import static net.runelite.api.gameval.ItemID.TZHAAR_CAPE_FIRE;
 )
 @Slf4j
 public class FightCavesTrackerPlugin extends Plugin {
-  private static final int INFERNO_REGION_ID = 9043;
   private static final int FIGHT_CAVES_REGION_ID = 9551;
 
   @Getter(AccessLevel.PACKAGE)
@@ -149,7 +148,6 @@ public class FightCavesTrackerPlugin extends Plugin {
       case "hide":
         resetNav();
         break;
-      case "showInfernoTimer":
       case "showFightCavesTimer":
         createTimer();
         break;
@@ -169,7 +167,7 @@ public class FightCavesTrackerPlugin extends Plugin {
     switch (gameStateChanged.getGameState()) {
       case LOADING:
         if (timerHandler.getState() == TimerHandler.TimerState.RUNNING)
-          if (!isInFightCaves() && !isInInferno()) {
+          if (!isInFightCaves()) {
             eventBus.post(new TimerStoppedEvent());
             eventBus.post(new RunCompletedEvent(WaveState.FAILED));
           }
@@ -185,7 +183,7 @@ public class FightCavesTrackerPlugin extends Plugin {
 
   @Subscribe
   protected void onGameTick(GameTick e) {
-    if (isInInferno() || isInFightCaves())
+    if (isInFightCaves())
       this.panel.UpdateWave();
   }
 
@@ -243,10 +241,11 @@ public class FightCavesTrackerPlugin extends Plugin {
   private void createTimer() {
     removeTimer();
 
-    if (config.showFightCavesTimer() && isInFightCaves())
-      infoBoxManager.addInfoBox(new FightCavesTrackerTimer(itemManager.getImage(TZHAAR_CAPE_FIRE), this));
-    else if (config.showInfernoTimer() && isInInferno())
-      infoBoxManager.addInfoBox(new FightCavesTrackerTimer(itemManager.getImage(INFERNAL_CAPE), this));
+    if (config.showFightCavesTimer() && isInFightCaves()) {
+      infoBoxManager.addInfoBox(
+              new FightCavesTrackerTimer(
+                      itemManager.getImage(TZHAAR_CAPE_FIRE), this));
+    }
   }
 
   private void removeTimer() {
@@ -273,31 +272,16 @@ public class FightCavesTrackerPlugin extends Plugin {
     return timerHandler.getDuration();
   }
 
-  public boolean isInInferno() {
-    return false;
-  }
-
   public boolean isInFightCaves() {
-    return isInRegion(FIGHT_CAVES_REGION_ID);
-  }
+    Player player = client.getLocalPlayer();
 
-  private boolean isInRegion(int region) {
-    WorldView wv = client.getTopLevelWorldView();
-    if (wv == null) {
+    if (player == null) {
       return false;
     }
 
-    int[] regions = wv.getMapRegions();
-    if (regions == null) {
-      return false;
-    }
+    WorldPoint location = WorldPoint.fromLocalInstance(
+            client, player.getLocalLocation());
 
-    for (int regionId : regions) {
-      if (regionId == region) {
-        return true;
-      }
-    }
-
-    return false;
+    return location.getRegionID() == FIGHT_CAVES_REGION_ID;
   }
 }

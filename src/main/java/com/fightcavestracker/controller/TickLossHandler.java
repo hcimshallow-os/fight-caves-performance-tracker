@@ -68,6 +68,9 @@ public class TickLossHandler {
 
     @Subscribe
     public void onStatChanged(StatChanged e) {
+        if (!isWaveActive()) {
+            return;
+        }
         if (e.getSkill() != Skill.MAGIC)
             return;
 
@@ -88,6 +91,9 @@ public class TickLossHandler {
 
     @Subscribe
     protected void onGameTick(GameTick e) {
+        if (!isWaveActive()) {
+            return;
+        }
         if (this.tickDelay > 0)
             this.tickDelay -= 1;
 

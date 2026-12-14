@@ -11,24 +11,18 @@ import com.fightcavestracker.view.TimeFormatting;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
-import net.runelite.api.*;
+import net.runelite.api.Client;
+import net.runelite.api.Player;
 import net.runelite.api.events.GameTick;
-import net.runelite.api.events.HitsplatApplied;
-import net.runelite.api.events.NpcSpawned;
-import net.runelite.api.events.StatChanged;
-import net.runelite.api.gameval.NpcID;
 import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.util.Filepath;
 
 import javax.inject.Inject;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-
-import static net.runelite.api.Skill.PRAYER;
-
-import net.runelite.client.util.Filepath;
 import java.util.concurrent.ScheduledExecutorService;
 
 @Slf4j
@@ -42,8 +36,6 @@ public class WaveHandler {
 
   @Getter
   private final ArrayList<Wave> waves;
-
-  private int prayer;
 
   @Inject
   private Client client;
@@ -67,7 +59,7 @@ public class WaveHandler {
 
   @Subscribe
   protected void onGameTick(GameTick e) {
-    if ((!this.plugin.isInInferno() && !this.plugin.isInFightCaves()) || this.wave == null)
+    if (!this.plugin.isInFightCaves() || this.wave == null)
       return;
 
     if (this.wave.getState() != WaveState.STARTED)
@@ -76,30 +68,15 @@ public class WaveHandler {
     if (this.plugin.getTimerState() == TimerHandler.TimerState.RUNNING)
       this.wave.setDuration(this.wave.getDuration() + 1);
 
-    prayer = client.getBoostedSkillLevel(PRAYER);
-  }
-
-  @Subscribe
-  public void onStatChanged(StatChanged event) {
-    if ((!this.plugin.isInInferno() && !this.plugin.isInFightCaves()) || this.wave == null)
-      return;
-
-    if (this.wave.getState() != WaveState.STARTED)
-      return;
-
-    if (event.getSkill() != PRAYER)
-      return;
-
-    if (event.getBoostedLevel() == prayer - 1)
-      wave.setPrayerDrain(wave.getPrayerDrain() + 1);
   }
 
   @Subscribe(priority = 1)
   protected void onWaveStartedEvent(WaveStartedEvent e) {
-    if (this.plugin.isInInferno())
-      setLocation(Location.INFERNO);
-    else if (this.plugin.isInFightCaves())
-      setLocation(Location.FIGHT_CAVES);
+    if (!this.plugin.isInFightCaves()) {
+      return;
+    }
+
+    setLocation(Location.FIGHT_CAVES);
 
     this.wave = e.getWave();
     if (this.wave.getId() == 1)
@@ -113,55 +90,6 @@ public class WaveHandler {
       return;
     }
     this.wave.setState(e.getState());
-  }
-
-  @Subscribe
-  protected void onNpcSpawned(NpcSpawned e) {
-    if (!plugin.isInInferno() || wave == null) {
-      return;
-    }
-
-    final NPC npc = e.getNpc();
-    if (npc == null) {
-      return;
-    }
-
-    final int npcId = npc.getId();
-
-    // ROCKY_SUPPORT is the normal pillar id; ROCKY_SUPPORT_7710 spawns as a pillar falls
-    if (npcId == NpcID.INFERNO_INVISIBLE_3X3 || npcId == NpcID.INFERNO_SAFESPOT_DYING) {
-      return;
-    }
-
-    // We'll ignore nibblers and jads, and zuk spawns off the map
-    if (npcId == NpcID.INFERNO_NIBBLER || npcId == NpcID.INFERNO_JAD || npcId == NpcID.INFERNO_TZKALZUK_PLACEHOLDER) {
-      return;
-    }
-
-    // We only want the original wave spawn, not minions or mager respawns
-    if (wave.getDuration() > 2) {
-      return;
-    }
-
-    wave.addNpc(npc, npc.getWorldLocation());
-  }
-
-  @Subscribe
-  public void onHitsplatApplied(HitsplatApplied event) {
-    Actor target = event.getActor();
-    Hitsplat hitsplat = event.getHitsplat();
-
-    if ((!this.plugin.isInInferno() && !this.plugin.isInFightCaves()) || this.wave == null)
-      return;
-
-    if (!hitsplat.isMine())
-      return;
-
-    if (target == this.client.getLocalPlayer()) {
-      this.wave.setDamageTaken(this.wave.getDamageTaken() + hitsplat.getAmount());
-    } else {
-      this.wave.setDamageDealt(this.wave.getDamageDealt() + hitsplat.getAmount());
-    }
   }
 
   public void WriteWaves() {

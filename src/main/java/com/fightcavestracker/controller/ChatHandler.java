@@ -44,7 +44,7 @@ public class ChatHandler {
   private static final Pattern TZHAAR_DURATION_MESSAGE =
       Pattern.compile("Duration: (\\d{1,2}):(\\d{2})(?:\\.(\\d{2}))?");
   private static final Pattern TZHAAR_PAUSED_MESSAGE =
-      Pattern.compile("The (?:Inferno|Fight Cave) has been paused. You may now log out.");
+          Pattern.compile("The Fight Cave has been paused. You may now log out.");
 
   @Inject
   protected ChatHandler(FightCavesTrackerPlugin plugin, FightCavesTrackerConfig config) {
@@ -125,26 +125,20 @@ public class ChatHandler {
 
       if (wave.getId() == 1) {
         wave.setDuration(0);
-        if (this.plugin.isInInferno()) {
-          // The first wave message is 10 ticks after the timer starts
-          eventBus.post(new TimerStartedEvent(10));
-        } else if (this.plugin.isInFightCaves()) {
-          // Fight caves does not have a delay on the timer
-          eventBus.post(new TimerStartedEvent(0));
-        } else {
+        if (!this.plugin.isInFightCaves()) {
           return;
         }
+
+        eventBus.post(new TimerStartedEvent(0));
       } else if (config.tzhaarTimerState() == TimerHandler.TimerState.PAUSED) {
         eventBus.post(new TimerStartedEvent(0));
       }
 
-      if (this.plugin.isInInferno()) {
-        wave.setLocation(Location.INFERNO);
-      } else if (this.plugin.isInFightCaves()) {
-        wave.setLocation(Location.FIGHT_CAVES);
-      } else {
+      if (!this.plugin.isInFightCaves()) {
         return;
       }
+
+      wave.setLocation(Location.FIGHT_CAVES);
 
       eventBus.post(new WaveStartedEvent(wave));
 

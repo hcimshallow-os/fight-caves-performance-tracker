@@ -63,7 +63,9 @@ public class TimerHandler {
 
 	@Subscribe
 	protected void onGameTick(GameTick e) {
-		if (this.state == TimerState.RUNNING)
+		if (plugin.isInFightCaves()
+				&& this.state == TimerState.RUNNING) {
 			this.duration += 1;
+		}
 	}
 }

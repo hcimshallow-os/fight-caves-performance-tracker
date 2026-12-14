@@ -1,10 +1,7 @@
 package com.fightcavestracker.view;
 
 import com.fightcavestracker.FightCavesTrackerConfig;
-import com.fightcavestracker.model.InfernoNpc;
-import com.fightcavestracker.model.WaveNpc;
 import com.fightcavestracker.model.Wave;
-import com.fightcavestracker.model.WaveSpawn;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
@@ -14,24 +11,15 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.util.ArrayList;
-import java.util.List;
 
 @Slf4j
 @Getter
 @Setter
 public class WaveStatsPanel extends JPanel {
     private Wave wave;
-    private String baseURL;
 
-    private String waveURL;
     private JLabel waveNumber;
     private JLabel duration;
-    private JLabel damageTaken;
-    private JLabel damageDealt;
-    private JLabel prayerDrain;
     private JLabel idleTicks;
     private JPanel textPanel;
 
@@ -51,8 +39,6 @@ public class WaveStatsPanel extends JPanel {
         this.config = config;
 
         this.wave = wave;
-        this.baseURL = config.url().base;
-        this.waveURL = generateURL();
 
         setLayout(new BorderLayout(5, 5));
         setBackground(ColorScheme.DARKER_GRAY_COLOR);
@@ -105,33 +91,6 @@ public class WaveStatsPanel extends JPanel {
         duration.setForeground(Color.WHITE);
         durationLine.add(duration, BorderLayout.WEST);
 
-        JPanel damageTakenLine = new JPanel();
-        damageTakenLine.setLayout(new BorderLayout());
-        damageTakenLine.setBackground(null);
-
-        damageTaken = new JLabel();
-        damageTaken.setText("Damage Taken: 0");
-        damageTaken.setForeground(Color.WHITE);
-        damageTakenLine.add(damageTaken, BorderLayout.WEST);
-
-        JPanel damageDealtLine = new JPanel();
-        damageDealtLine.setLayout(new BorderLayout());
-        damageDealtLine.setBackground(null);
-
-        damageDealt = new JLabel();
-        damageDealt.setText("Damage Dealt: 0");
-        damageDealt.setForeground(Color.WHITE);
-        damageDealtLine.add(damageDealt, BorderLayout.WEST);
-
-        JPanel prayerDrainLine = new JPanel();
-        prayerDrainLine.setLayout(new BorderLayout());
-        prayerDrainLine.setBackground(null);
-
-        prayerDrain = new JLabel();
-        prayerDrain.setText("Prayer Drain: 0");
-        prayerDrain.setForeground(Color.WHITE);
-        prayerDrainLine.add(prayerDrain, BorderLayout.WEST);
-
         JPanel idleTicksLine = new JPanel();
         idleTicksLine.setLayout(new BorderLayout());
         idleTicksLine.setBackground(null);
@@ -142,9 +101,6 @@ public class WaveStatsPanel extends JPanel {
         idleTicksLine.add(idleTicks, BorderLayout.WEST);
 
         textPanel.add(durationLine);
-        // textPanel.add(damageTakenLine);
-        // textPanel.add(damageDealtLine);
-        // textPanel.add(prayerDrainLine);
 
         if (config.showIdleTicksInSidePanel())
             textPanel.add(idleTicksLine);
@@ -156,80 +112,6 @@ public class WaveStatsPanel extends JPanel {
         wavePanel.add(wavePanelBottom, BorderLayout.SOUTH);
 
         add(wavePanel, BorderLayout.NORTH);
-
-        MouseAdapter waveStatsMouseListener = new MouseAdapter() {
-            @Override
-            public void mouseEntered(MouseEvent e) {
-                setBackground(ColorScheme.DARK_GRAY_COLOR);
-                for (Component c : getComponents()) {
-                    c.setBackground(ColorScheme.DARK_GRAY_COLOR);
-                }
-                setBorder(hoverBorder);
-                setCursor(new Cursor(Cursor.HAND_CURSOR));
-            }
-
-            @Override
-            public void mouseExited(MouseEvent e) {
-                setBackground(ColorScheme.DARKER_GRAY_COLOR);
-                for (Component c : getComponents()) {
-                    c.setBackground(ColorScheme.DARKER_GRAY_COLOR);
-                }
-                setBorder(normalBorder);
-                setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-            }
-
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getButton() == MouseEvent.BUTTON3) {
-                    return;
-                }
-
-                //LinkBrowser.browse(waveURL);
-            }
-        };
-
-        addMouseListener(waveStatsMouseListener);
-    }
-
-
-    public String generateURL() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.baseURL);
-
-        for (InfernoNpc type : InfernoNpc.values()) {
-            List<WaveSpawn> spawns = getWaveSpawns().stream()
-                    .filter(s -> s.getColor().equals(type.color))
-                    .collect(java.util.stream.Collectors.toList());
-
-            if (spawns.isEmpty())
-                continue;
-
-            List<List<Integer>> tiles = spawns.stream()
-                    .map(s -> java.util.Arrays.asList(s.getX(), s.getY()))
-                    .collect(java.util.stream.Collectors.toList());
-
-            sb.append(type.urlParam).append("=").append(tiles).append("&");
-        }
-
-        sb.append("copyable");
-        return sb.toString().replaceAll("\\s", "");
-    }
-
-    private List<WaveSpawn> getWaveSpawns() {
-        // The SW-most corner region tile is 17,17 -> website tile 0,29
-        // The NW-most corner region tile is 17,46 -> website tile 0,0
-        final int xOffset = 17;
-        final int yOffset = 46;
-
-        List<WaveSpawn> spawns = new ArrayList<>();
-        for (WaveNpc npc : wave.getWaveNpcs()) {
-            final InfernoNpc type = npc.getType();
-            final int x = npc.getSpawn().getX() - xOffset;
-            final int y = yOffset - npc.getSpawn().getY();
-            spawns.add(new WaveSpawn(x, y, type.size, type.color));
-        }
-
-        return spawns;
     }
 
     public void update() {
@@ -246,11 +128,7 @@ public class WaveStatsPanel extends JPanel {
                 break;
         }
 
-        this.waveURL = this.generateURL();
         this.duration.setText("Time: " + TimeFormatting.getCurrentWaveTime(wave));
-        this.damageTaken.setText("Damage Taken: " + this.wave.getDamageTaken());
-        this.damageDealt.setText("Damage Dealt: " + this.wave.getDamageDealt());
-        this.prayerDrain.setText("Prayer Drain: " + this.wave.getPrayerDrain());
         this.idleTicks.setText("Idle Ticks: " + this.wave.getIdleTicks());
     }
 }
