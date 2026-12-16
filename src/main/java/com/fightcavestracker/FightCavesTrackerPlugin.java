@@ -31,6 +31,7 @@ import net.runelite.client.util.Filepath;
 import java.io.IOException;
 import net.runelite.api.Player;
 import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.GameState;
 
 import javax.inject.Inject;
 import java.util.ArrayList;
@@ -47,6 +48,8 @@ import static net.runelite.api.gameval.ItemID.TZHAAR_CAPE_FIRE;
 @Slf4j
 public class FightCavesTrackerPlugin extends Plugin {
   private static final int FIGHT_CAVES_REGION_ID = 9551;
+  private int outsideFightCavesTicks = 0;
+  private boolean refreshNavAfterLoad = false;
 
   @Getter(AccessLevel.PACKAGE)
   private FightCavesTrackerPanel panel;
@@ -166,12 +169,8 @@ public class FightCavesTrackerPlugin extends Plugin {
   public void onGameStateChanged(GameStateChanged gameStateChanged) {
     switch (gameStateChanged.getGameState()) {
       case LOADING:
-        if (timerHandler.getState() == TimerHandler.TimerState.RUNNING)
-          if (!isInFightCaves()) {
-            eventBus.post(new TimerStoppedEvent());
-            eventBus.post(new RunCompletedEvent(WaveState.FAILED));
-          }
-        resetNav();
+        outsideFightCavesTicks = 0;
+        refreshNavAfterLoad = true;
         break;
       case LOGIN_SCREEN:
       case HOPPING:
@@ -183,8 +182,44 @@ public class FightCavesTrackerPlugin extends Plugin {
 
   @Subscribe
   protected void onGameTick(GameTick e) {
-    if (isInFightCaves())
+    if (client.getGameState() != GameState.LOGGED_IN
+            || client.getLocalPlayer() == null) {
+      return;
+    }
+
+    if (refreshNavAfterLoad) {
+      resetNav();
+      refreshNavAfterLoad = false;
+    }
+
+    if (isInFightCaves()) {
+      outsideFightCavesTicks = 0;
       this.panel.UpdateWave();
+      return;
+    }
+
+    if (timerHandler.getState()
+            != TimerHandler.TimerState.RUNNING) {
+      outsideFightCavesTicks = 0;
+      return;
+    }
+
+    outsideFightCavesTicks++;
+
+    if (outsideFightCavesTicks >= 2) {
+      outsideFightCavesTicks = 0;
+
+      log.info(
+              "Fight Caves exit confirmed. Wave: {}, Duration: {} ticks",
+              getCurrentWave() == null
+                      ? -1 : getCurrentWave().getId(),
+              getRunDuration()
+      );
+
+      eventBus.post(new TimerStoppedEvent());
+      eventBus.post(new RunCompletedEvent(WaveState.FAILED));
+      resetNav();
+    }
   }
 
   @Subscribe

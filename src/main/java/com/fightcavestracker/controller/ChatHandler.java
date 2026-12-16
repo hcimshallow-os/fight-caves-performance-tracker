@@ -121,23 +121,18 @@ public class ChatHandler {
     Matcher matcher = TZHAAR_WAVE_MESSAGE.matcher(message);
     if (matcher.find()) {
       final int waveId = Integer.parseInt(matcher.group(1));
-      Wave wave = new Wave(waveId, this.plugin.getRunDuration());
-
-      if (wave.getId() == 1) {
-        wave.setDuration(0);
-        if (!this.plugin.isInFightCaves()) {
-          return;
-        }
-
-        eventBus.post(new TimerStartedEvent(0));
-      } else if (config.tzhaarTimerState() == TimerHandler.TimerState.PAUSED) {
-        eventBus.post(new TimerStartedEvent(0));
-      }
 
       if (!this.plugin.isInFightCaves()) {
         return;
       }
 
+      if (waveId == 1) {
+        eventBus.post(new TimerStartedEvent(0));
+      } else if (config.tzhaarTimerState() == TimerHandler.TimerState.PAUSED) {
+        eventBus.post(new TimerStartedEvent(0));
+      }
+
+      Wave wave = new Wave(waveId, this.plugin.getRunDuration());
       wave.setLocation(Location.FIGHT_CAVES);
 
       eventBus.post(new WaveStartedEvent(wave));
